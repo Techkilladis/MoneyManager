@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
-import { space } from '@/design/tokens';
+import { radius, space } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { ledgerService, recapService, recurringService, splitService } from '@/services';
 import { useScreenData } from '@/hooks/useScreenData';
@@ -10,7 +10,7 @@ import { CaptureStatus, getCaptureStatus } from '@/services/captureHealth';
 import { dismissRecapCard, MonthlyRecap, recapHeadline } from '@/services/recap';
 import { RecurringView } from '@/services/recurring';
 import { FormattedTransaction } from '@/domain/transaction';
-import { formatINR, greeting, pluralize, splitINR } from '@/utils/format';
+import { formatINR, pluralize, splitINR } from '@/utils/format';
 import { CaptureStatusCard } from '@/components/CaptureStatusCard';
 import { StackedBar } from '@/components/Charts';
 import { TransactionRow } from '@/components/TransactionRow';
@@ -72,14 +72,13 @@ export default function HomeScreen() {
   if (!data) return <LoadingView />;
 
   const now = new Date();
-  const monthName = now.toLocaleDateString('en-IN', { month: 'long' });
+  const monthLabel = now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
 
   return (
     <View style={styles.screen}>
       <ScreenHeader
         large
-        eyebrow={greeting()}
-        title={monthName}
+        title={monthLabel}
         right={
           <View style={{ flexDirection: 'row', gap: space.xs, alignItems: 'center' }}>
             <IconButton icon="mic" color={colors.textSecondary} accessibilityLabel="Add by voice" onPress={() => router.push('/voice-capture')} />
@@ -109,7 +108,7 @@ export default function HomeScreen() {
               compact
               icon="wallet"
               title="Start tracking your money"
-              message="Add an expense now, or let auto-capture log your UPI payments as they happen."
+              message="Add an expense now, or let auto-capture log your UPI payments as they happen"
               actionLabel="Add first expense"
               onAction={() => router.push('/transactions/new')}
             />
@@ -122,7 +121,7 @@ export default function HomeScreen() {
               <SectionTitle title="Recent" action="See all" onAction={() => router.push('/transactions')} />
               <Card padded={false}>
                 {data.recent.length === 0 ? (
-                  <EmptyState compact icon="receipt" title="No confirmed expenses yet" message="Review your pending payments to see them here." />
+                  <EmptyState compact icon="receipt" title="No confirmed expenses yet" message="Review your pending payments to see them here" />
                 ) : (
                   data.recent.map((tx, i) => (
                     <View key={tx.id}>
@@ -305,7 +304,7 @@ function NeedsYou({ data, onChanged }: { data: HomeData; onChanged: () => void }
     rows.push(
       <AttentionRow
         key="recap"
-        left={<Badge icon="sparkles" color={colors.warning} background={colors.warningSoft} />}
+        left={<Badge icon="calendar" color={colors.warning} background={colors.warningSoft} />}
         title={`${recap.monthName} recap is ready`}
         meta={`${formatINR(recap.spent, { decimals: 'never' })} spent · ${recapHeadline(recap)}`}
         onPress={() => router.push(`/recap?month=${recap.monthKey}`)}
@@ -481,6 +480,9 @@ const useStyles = makeStyles((colors) => ({
     alignItems: 'center',
     gap: space.sm,
     padding: space.md,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.brandSoftBorder,
     backgroundColor: colors.brandSoft,
   },
   reviewIcon: {

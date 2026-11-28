@@ -1,27 +1,17 @@
 import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { space } from '@/design/tokens';
+import { View } from 'react-native';
+import { space, swatches } from '@/design/tokens';
 import { makeStyles } from '@/design/theme';
 import { Account, AccountType } from '@/database/schema';
 import { accountIcon } from '@/domain/account';
 import { accountBackfillService, accountService, transactionService } from '@/services';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
 import { Button, SegmentedControl, Sheet, Text, TextField, useToast } from '@/components/ui';
-
-const SWATCHES = [
-  '#0A84FF', // blue
-  '#30B0C7', // teal
-  '#34C759', // green
-  '#FF9F0A', // orange
-  '#FF375F', // red/pink
-  '#AF52DE', // purple
-  '#64D2FF', // sky
-  '#8E8E93', // slate
-];
 
 const ACCOUNT_TYPES: { value: AccountType; label: string }[] = [
   { value: 'SAVINGS', label: 'Savings' },
   { value: 'CURRENT', label: 'Current' },
-  { value: 'CREDIT_CARD', label: 'Credit Card' },
+  { value: 'CREDIT_CARD', label: 'Credit card' },
 ];
 
 export interface DiscoveredAccountData {
@@ -44,7 +34,7 @@ function buildInitialDraft(initialData: DiscoveredAccountData) {
     bankName: bank,
     mask,
     type: 'SAVINGS' as AccountType,
-    color: SWATCHES[0],
+    color: swatches[5] as string,
   };
 }
 
@@ -101,12 +91,12 @@ function AccountDiscoveryForm({
   return (
     <View style={styles.discoveryForm}>
       <Text variant="caption" style={styles.discoveryIntro}>
-        We detected a new account from your SMS notification. Set it up once to automatically assign this and future transactions.
+        Detected from a bank SMS. Set it up once to link this and future transactions
       </Text>
 
-      <View style={{ marginBottom: space.sm }}>
-        <Text variant="caption" style={{ marginBottom: space.xs }}>
-          Account Type
+      <View>
+        <Text variant="label" style={styles.fieldLabel}>
+          Account type
         </Text>
         <SegmentedControl
           options={ACCOUNT_TYPES}
@@ -116,54 +106,44 @@ function AccountDiscoveryForm({
       </View>
 
       <TextField
-        label="Account Name"
+        label="Account name"
         placeholder="e.g. ICICI Salary, Indian Bank Savings"
         value={draft.name}
         onChangeText={(text) => setDraft((d) => ({ ...d, name: text }))}
       />
 
       <TextField
-        label="Bank Name"
+        label="Bank name"
         placeholder="e.g. ICICI Bank, Indian Bank"
         value={draft.bankName}
         onChangeText={(text) => setDraft((d) => ({ ...d, bankName: text }))}
       />
 
       <TextField
-        label="Account / Card Mask (last digits)"
+        label="Last digits"
         placeholder="e.g. 172 or 1224"
         value={draft.mask}
         keyboardType="numeric"
         onChangeText={(text) => setDraft((d) => ({ ...d, mask: text.replace(/\D/g, '') }))}
       />
 
-      <View style={styles.colorSection}>
-        <Text variant="caption" style={{ marginBottom: space.xs }}>
-          Color
+      <View>
+        <Text variant="label" style={styles.fieldLabel}>
+          Colour
         </Text>
-        <View style={styles.swatchRow}>
-          {SWATCHES.map((swatch) => {
-            const selected = draft.color === swatch;
-            return (
-              <Pressable
-                key={swatch}
-                onPress={() => setDraft((d) => ({ ...d, color: swatch }))}
-                style={[
-                  styles.swatch,
-                  { backgroundColor: swatch },
-                  selected && styles.swatchSelected,
-                ]}
-              />
-            );
-          })}
-        </View>
+        <ColorSwatchPicker
+          value={draft.color}
+          onChange={(color) => setDraft((d) => ({ ...d, color }))}
+        />
       </View>
 
       <Button
         title="Save account"
+        size="lg"
+        fullWidth
         loading={saving}
         onPress={handleSave}
-        style={{ marginTop: space.md }}
+        style={{ marginTop: space.xs }}
       />
     </View>
   );
@@ -176,7 +156,7 @@ export function AccountDiscoveryModal({
   onSaved,
 }: AccountDiscoveryModalProps) {
   return (
-    <Sheet visible={visible && !!initialData} onClose={onClose} title="New Account Discovered">
+    <Sheet visible={visible && !!initialData} onClose={onClose} title="New account discovered">
       {initialData && (
         <AccountDiscoveryForm
           key={`${initialData.bankName}-${initialData.mask}`}
@@ -191,29 +171,13 @@ export function AccountDiscoveryModal({
 
 const useStyles = makeStyles((colors) => ({
   discoveryForm: {
+    gap: space.md,
     paddingBottom: space.lg,
   },
   discoveryIntro: {
     color: colors.textSecondary,
-    marginBottom: space.md,
   },
-  colorSection: {
-    marginTop: space.xs,
-    marginBottom: space.sm,
-  },
-  swatchRow: {
-    flexDirection: 'row',
-    gap: space.sm,
-    flexWrap: 'wrap',
-  },
-  swatch: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: 'transparent',
-  },
-  swatchSelected: {
-    borderColor: colors.text,
+  fieldLabel: {
+    marginBottom: space.xs,
   },
 }));

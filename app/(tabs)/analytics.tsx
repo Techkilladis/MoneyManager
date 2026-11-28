@@ -85,7 +85,7 @@ async function loadSeries(mode: Mode, start: number, end: number): Promise<BarDa
       const d = new Date(p.start);
       return {
         key: p.start,
-        label: p.label.charAt(0),
+        label: d.toLocaleDateString('en-IN', { month: 'short' }),
         detail: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
         value: p.totalPaise,
         highlight: d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(),
@@ -205,7 +205,7 @@ export default function InsightsScreen() {
       icon: 'pie',
       color: topCategory.color ?? colors.brand,
       title: `${topCategory.name} leads your spending`,
-      body: `${Math.round(topCategory.share * 100)}% of the total, ${formatINR(topCategory.totalPaise)} across ${pluralize(topCategory.count, 'expense')}.`,
+      body: `${Math.round(topCategory.share * 100)}% of the total, ${formatINR(topCategory.totalPaise)} across ${pluralize(topCategory.count, 'expense')}`,
     });
   }
   const frequent = [...data.merchants].sort((a, b) => b.transactionCount - a.transactionCount)[0];
@@ -214,7 +214,7 @@ export default function InsightsScreen() {
       icon: 'store',
       color: colors.info,
       title: `You paid ${frequent.canonicalName} ${frequent.transactionCount} times`,
-      body: `${formatINR(frequent.totalPaise)} in total, about ${formatINR(Math.round(frequent.totalPaise / frequent.transactionCount))} each time.`,
+      body: `${formatINR(frequent.totalPaise)} in total, about ${formatINR(Math.round(frequent.totalPaise / frequent.transactionCount))} each time`,
     });
   }
   if (data.largest) {
@@ -222,7 +222,7 @@ export default function InsightsScreen() {
       icon: 'zap',
       color: colors.warning,
       title: `Biggest expense: ${formatINR(data.largest.amountPaise)}`,
-      body: `${data.largest.merchant} on ${formatDayLabel(data.largest.timestamp)}.`,
+      body: `${data.largest.merchant} on ${formatDayLabel(data.largest.timestamp)}`,
     });
   }
   const uncategorized = data.categories.find((c) => !c.categoryId);
@@ -231,7 +231,7 @@ export default function InsightsScreen() {
       icon: 'tag',
       color: colors.textTertiary,
       title: `${pluralize(uncategorized.count, 'expense')} without a category`,
-      body: 'Categorize them for more accurate insights and budgets.',
+      body: 'Categorize them for more accurate insights and budgets',
     });
   }
 
@@ -279,7 +279,7 @@ export default function InsightsScreen() {
               <StatusChip
                 tone={change > 0 ? 'up' : 'down'}
                 icon={change > 0 ? 'trendingUp' : 'trendingDown'}
-                label={Math.abs(change) >= 10 ? 'Far' : `${Math.round(Math.abs(change) * 100)}%`}
+                label={Math.abs(change) >= 10 ? '10x+' : `${Math.round(Math.abs(change) * 100)}%`}
               />
               <Text variant="caption">
                 {change > 0 ? 'more' : 'less'} than {previousLabel}
@@ -310,7 +310,7 @@ export default function InsightsScreen() {
               compact
               icon="chart"
               title="No spending in this period"
-              message="Pick another period, or add expenses to see trends and breakdowns."
+              message="Pick another period, or add expenses to see trends and breakdowns"
             />
           </Card>
         ) : (
@@ -318,7 +318,7 @@ export default function InsightsScreen() {
             <View style={styles.block}>
               <SectionTitle title="Spending trend" />
               <Card>
-                <BarChart data={data.series} labelEvery={mode === 'month' ? 5 : mode === 'quarter' ? 3 : 1} />
+                <BarChart data={data.series} labelEvery={mode === 'month' ? 5 : mode === 'quarter' ? 3 : mode === 'year' ? 2 : 1} />
               </Card>
             </View>
 

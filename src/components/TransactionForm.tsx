@@ -325,7 +325,7 @@ export function TransactionForm({
             <Text variant="label">Category</Text>
             {suggestionApplied && suggestedId === categoryId ? (
               <View style={styles.hint}>
-                <Icon name="sparkles" size={14} color={colors.brand} />
+                <Icon name="history" size={14} color={colors.brand} />
                 <Text variant="caption" color={colors.brand}>
                   From your history
                 </Text>
@@ -414,8 +414,8 @@ export function TransactionForm({
                 title={acc.name}
                 subtitle={
                   acc.type === 'CASH'
-                    ? 'Physical Cash'
-                    : `${formatAccountType(acc.type)}${acc.bankName ? ` • ${acc.bankName}` : ''}${acc.mask ? ` ••${acc.mask}` : ''}`
+                    ? 'Cash'
+                    : `${formatAccountType(acc.type)}${acc.bankName ? ` · ${acc.bankName}` : ''}${acc.mask ? ` ••${acc.mask}` : ''}`
                 }
                 left={<IconTile icon={accountIcon(acc.type)} color={acc.color ?? colors.brand} />}
                 right={acc.id === accountId ? <Icon name="check" size={20} color={colors.brand} /> : null}

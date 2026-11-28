@@ -5,9 +5,9 @@
 // returning to the app the user was in when the SMS arrived (&leave=1);
 // leaving without confirming keeps it pending.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Animated, BackHandler, Easing, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { font, fontFamily, space } from '@/design/tokens';
+import { font, fontFamily, motion, space } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { Account, Category, Member } from '@/database/schema';
 import { transactionRepository } from '@/database/repositories/transactionRepository';
@@ -161,15 +161,15 @@ export default function QuickCaptureScreen() {
         <ScreenHeader title="Review" close />
         <EmptyState
           icon={done ? 'check' : requestedMissing ? 'info' : 'inbox'}
-          title={done ? 'All caught up!' : requestedMissing ? 'Already reviewed' : 'Nothing to review'}
+          title={done ? 'All caught up' : requestedMissing ? 'Already reviewed' : 'Nothing to review'}
           message={
             done
-              ? `You reviewed ${reviewed.length === 1 ? '1 payment' : `${reviewed.length} payments`}. They're in your history now.`
+              ? `You reviewed ${reviewed.length === 1 ? '1 payment' : `${reviewed.length} payments`}. They're in your history now`
               : requestedMissing
-                ? 'This payment has already been confirmed or ignored.'
-                : 'New UPI payments detected from your notifications will appear here.'
+                ? 'This payment has already been confirmed or ignored'
+                : 'New UPI payments detected from your notifications will appear here'
           }
-          actionLabel={!done && Platform.OS === 'android' ? (scanning ? 'Scanning...' : 'Scan recent SMS') : 'Done'}
+          actionLabel={!done && Platform.OS === 'android' ? (scanning ? 'Scanning…' : 'Scan recent SMS') : 'Done'}
           onAction={
             !done && Platform.OS === 'android'
               ? handleManualScan
@@ -298,7 +298,12 @@ function ReviewCard({
     haptic.success();
     setSuccess(message);
     Animated.sequence([
-      Animated.spring(celebrate, { toValue: 1, useNativeDriver: true, damping: 12, stiffness: 180 }),
+      Animated.timing(celebrate, {
+        toValue: 1,
+        duration: motion.duration.enter,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
       Animated.delay(550),
     ]).start(() => {
       dataEvents.emit();
@@ -477,7 +482,7 @@ function ReviewCard({
             <Text variant="label">{income ? 'What was it?' : 'What was it for?'}</Text>
             {suggestedCategory ? (
               <View style={styles.hint}>
-                <Icon name="sparkles" size={14} color={colors.brand} />
+                <Icon name="history" size={14} color={colors.brand} />
                 <Text variant="caption" color={colors.brand}>
                   {suggestion?.confidence === 'HIGH' ? 'You usually pick this' : 'Suggested'}
                 </Text>
@@ -616,8 +621,8 @@ function ReviewCard({
                 title={acc.name}
                 subtitle={
                   acc.type === 'CASH'
-                    ? 'Physical Cash'
-                    : `${formatAccountType(acc.type)}${acc.bankName ? ` • ${acc.bankName}` : ''}${acc.mask ? ` ••${acc.mask}` : ''}`
+                    ? 'Cash'
+                    : `${formatAccountType(acc.type)}${acc.bankName ? ` · ${acc.bankName}` : ''}${acc.mask ? ` ••${acc.mask}` : ''}`
                 }
                 left={<IconTile icon={accountIcon(acc.type)} color={acc.color ?? colors.brand} />}
                 right={acc.id === accountId ? <Icon name="check" size={20} color={colors.brand} /> : null}
@@ -652,7 +657,7 @@ function ReviewCard({
               { transform: [{ scale: celebrate.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] },
             ]}
           >
-            <Icon name="check" size={44} color={colors.textOnBrand} strokeWidth={3} />
+            <Icon name="check" size={44} color={colors.textOnBrand} strokeWidth={2.2} />
           </Animated.View>
           <Text variant="title" style={{ marginTop: space.lg }}>
             {success}

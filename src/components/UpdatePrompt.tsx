@@ -171,9 +171,9 @@ export function UpdatePrompt({
       return (
         <PromptContent
           icon="download"
-          title="New App Version Available"
+          title="New version available"
           badge={versionTag}
-          description="A new version of Money Manager is ready. Download the latest APK to get the newest features and improvements."
+          description="A new version of Money Manager is ready. Download the latest APK to update"
           primaryTitle="Download"
           primaryIcon="download"
           onPrimary={handleNativeDownload}
@@ -186,9 +186,9 @@ export function UpdatePrompt({
     if (promptState.type === 'ota-available') {
       return (
         <PromptContent
-          icon="sparkles"
+          icon="download"
           title="Update available"
-          description="A new version is ready. Update now to get the latest improvements and bug fixes."
+          description="A new version is ready to install"
           primaryTitle="Update now"
           onPrimary={handleStartOtaUpdate}
           secondaryTitle="Later"
@@ -217,7 +217,7 @@ export function UpdatePrompt({
       <View style={styles.downloadingContainer}>
         <ActivityIndicator color={colors.brand} size="large" />
         <Text variant="heading" align="center" style={styles.downloadingTitle}>
-          Downloading update...
+          Downloading update…
         </Text>
         <Text variant="body" align="center" style={styles.downloadingSubtitle}>
           Please do not close the app
@@ -266,7 +266,7 @@ function PromptContent({
           </Text>
           {badge ? (
             <View style={styles.chipWrapper}>
-              <StatusChip label={badge} tone="good" icon="sparkles" />
+              <StatusChip label={badge} tone="good" />
             </View>
           ) : null}
         </View>

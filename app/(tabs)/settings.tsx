@@ -358,22 +358,22 @@ Reference: ${result.transactionReference ?? '—'}`
           <ListRow
             title="Monthly recap"
             subtitle="Last month at a glance"
-            left={<IconTile icon="sparkles" />}
+            left={<IconTile icon="calendar" />}
             chevron
             onPress={() => router.push('/recap')}
           />
         </Card>
 
-        <SectionTitle title="Appearance" />
+        <SectionTitle title="Appearance" style={styles.sectionTitle} />
         <Card style={styles.group}>
           <Text variant="bodyStrong">Theme</Text>
           <Text variant="caption" style={{ marginTop: 2, marginBottom: space.sm }}>
-            System follows your phone's dark mode setting.
+            System follows your phone's dark mode setting
           </Text>
           <SegmentedControl options={THEMES} value={preference} onChange={setPreference} />
         </Card>
 
-        <SectionTitle title="Privacy & security" />
+        <SectionTitle title="Privacy & security" style={styles.sectionTitle} />
         <Card padded={false} style={styles.group}>
           <ListRow
             title="App lock"
@@ -401,12 +401,12 @@ Reference: ${result.transactionReference ?? '—'}`
           ) : null}
         </Card>
 
-        <SectionTitle title="Notifications" />
+        <SectionTitle title="Notifications" style={styles.sectionTitle} />
         <Card padded={false} style={styles.group}>
           {!notificationsOn && data ? (
             <>
               <View style={styles.inset}>
-                <Text variant="label">Turn on notifications for budget alerts, bill reminders and your monthly recap.</Text>
+                <Text variant="label">Turn on notifications for budget alerts, bill reminders and your monthly recap</Text>
                 <Button title="Turn on notifications" icon="bell" fullWidth onPress={() => void enableNotifications()} style={{ marginTop: space.sm }} />
               </View>
               <Divider />
@@ -429,21 +429,21 @@ Reference: ${result.transactionReference ?? '—'}`
           <ListRow
             title="Monthly recap"
             subtitle="On the 1st of every month"
-            left={<IconTile icon="sparkles" />}
+            left={<IconTile icon="calendar" />}
             right={<Switch value={!!prefs?.recapEnabled && notificationsOn} onValueChange={(v) => void toggleAlert('recapEnabled', v)} disabled={!data} />}
           />
         </Card>
 
         {Platform.OS === 'android' ? (
           <>
-            <SectionTitle title="Auto-capture" />
+            <SectionTitle title="Auto-capture" style={styles.sectionTitle} />
             <Card padded={false} style={styles.group}>
               <ListRow
                 title="Auto-capture mode"
                 subtitle={prefs?.captureMode === 'auto' ? 'SMS stored silently, review from History tab' : 'Opens review form instantly on payment SMS'}
                 left={<IconTile icon="inbox" />}
               />
-              <View style={{ marginTop: space.sm, paddingHorizontal: space.xs }}>
+              <View style={styles.inset}>
                 <SegmentedControl
                   options={[
                     { value: 'instant', label: 'Instant' },
@@ -468,7 +468,7 @@ Reference: ${result.transactionReference ?? '—'}`
           </>
         ) : null}
 
-        <SectionTitle title="Backup & data" />
+        <SectionTitle title="Backup & data" style={styles.sectionTitle} />
         <Card padded={false} style={styles.group}>
           <ListRow
             title={busy === 'backup' ? 'Preparing backup…' : 'Back up now'}
@@ -505,13 +505,13 @@ Reference: ${result.transactionReference ?? '—'}`
 
         {Platform.OS === 'android' ? (
           <>
-            <SectionTitle title="Home screen widget" />
+            <SectionTitle title="Home screen widget" style={styles.sectionTitle} />
             <Card style={styles.group}>
               <Text variant="bodyStrong">{capture?.health?.widgetCount ? 'Widget added' : 'Add the widget'}</Text>
               <Text variant="caption" style={{ marginTop: 2 }}>
                 {capture?.health?.widgetCount
-                  ? "Shows today's spending and payments to review, with a quick add button."
-                  : 'Long-press your home screen, tap Widgets and pick Money Manager to see today\'s spending at a glance.'}
+                  ? "Shows today's spending and payments to review, with a quick add button"
+                  : 'Long-press your home screen, tap Widgets and pick Money Manager to see today\'s spending at a glance'}
               </Text>
             </Card>
           </>
@@ -519,7 +519,7 @@ Reference: ${result.transactionReference ?? '—'}`
 
         {__DEV__ ? (
           <>
-            <SectionTitle title="Developer" />
+            <SectionTitle title="Developer" style={styles.sectionTitle} />
             <Card padded={false} style={styles.group}>
               <ListRow
                 title="Load sample data"
@@ -537,7 +537,7 @@ Reference: ${result.transactionReference ?? '—'}`
               <Divider />
               <ListRow title="Capture statistics" left={<IconTile icon="chart" />} onPress={showStats} />
               <Divider />
-              <ListRow title="Show onboarding again" left={<IconTile icon="sparkles" />} onPress={() => void replayOnboarding()} />
+              <ListRow title="Show onboarding again" left={<IconTile icon="undo" />} onPress={() => void replayOnboarding()} />
             </Card>
           </>
         ) : null}
@@ -547,7 +547,7 @@ Reference: ${result.transactionReference ?? '—'}`
             Money Manager {version}
           </Text>
           <Text variant="caption" align="center" style={{ marginTop: 2 }}>
-            Your data stays on this device unless you export or back it up.
+            Your data stays on this device unless you export or back it up
           </Text>
         </View>
       </ScrollView>
@@ -571,7 +571,7 @@ Reference: ${result.transactionReference ?? '—'}`
               {pluralize(restoreSummary.recurring, 'recurring payment')}.
             </Text>
             <Text variant="label" color={colors.negative} style={{ marginTop: space.md }}>
-              Everything currently on this phone will be replaced. Back up first if you want to keep it.
+              Everything currently on this phone will be replaced. Back up first if you want to keep it
             </Text>
           </>
         ) : null}
@@ -600,7 +600,6 @@ const useStyles = makeStyles((colors) => ({
   sectionTitle: {
     marginTop: space.xxl,
     marginBottom: space.sm,
-    paddingHorizontal: space.xs,
   },
   group: {
     overflow: 'hidden',

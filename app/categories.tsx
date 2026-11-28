@@ -8,6 +8,7 @@ import { categoryService } from '@/services';
 import { dataEvents } from '@/services/events';
 import { useScreenData } from '@/hooks/useScreenData';
 import { categoryIcon, categoryIconChoices } from '@/domain/glyphs';
+import { ColorSwatchPicker } from '@/components/ColorSwatchPicker';
 import {
   BottomBar,
   Button,
@@ -186,28 +187,12 @@ export default function CategoriesScreen() {
             <Text variant="label" style={styles.label}>
               Colour
             </Text>
-            <View style={styles.grid}>
-              {swatches.map((s) => {
-                const selected = draft.color === s;
-                return (
-                  <Pressable
-                    key={s}
-                    onPress={() => {
-                      haptic.select();
-                      setDraft({ ...draft, color: s });
-                    }}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                    accessibilityLabel={`Colour ${s}`}
-                    style={[styles.swatchRing, { width: cell, height: cell, borderRadius: cell / 2 }, selected && { borderColor: s }]}
-                  >
-                    <View style={[styles.swatch, { backgroundColor: s, borderRadius: cell / 2 }]}>
-                      {selected ? <Icon name="check" size={18} color="#FFFFFF" strokeWidth={3} /> : null}
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <ColorSwatchPicker
+              value={draft.color}
+              onChange={(color) => setDraft({ ...draft, color })}
+              size={cell}
+              gap={GRID_GAP}
+            />
           </>
         ) : null}
       </Sheet>
@@ -248,16 +233,6 @@ const useStyles = makeStyles((colors) => ({
     borderWidth: 2,
     borderColor: 'transparent',
     backgroundColor: colors.surfaceMuted,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  swatchRing: {
-    borderWidth: 2,
-    borderColor: 'transparent',
-    padding: 3,
-  },
-  swatch: {
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },

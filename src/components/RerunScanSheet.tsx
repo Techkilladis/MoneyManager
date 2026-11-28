@@ -55,7 +55,7 @@ export function RerunScanSheet({ visible, onClose, onComplete }: RerunScanSheetP
           'SMS access is needed to scan your inbox for bank transactions.'
         );
       } else {
-        toast.show('Scan failed. Please try again.', 'error');
+        toast.show('Scan failed. Try again', 'error');
       }
     } finally {
       setLoading(false);
@@ -79,7 +79,7 @@ export function RerunScanSheet({ visible, onClose, onComplete }: RerunScanSheetP
       <Sheet visible={visible && !activeDiscovery} onClose={loading ? () => {} : onClose} title="Rerun scan">
         {loading ? (
           <View style={styles.loadingContainer}>
-            <LoadingView label="Scanning messages and updating accounts..." />
+            <LoadingView label="Scanning messages and updating accounts…" />
           </View>
         ) : (
           <Card padded={false} style={styles.card}>
@@ -94,7 +94,7 @@ export function RerunScanSheet({ visible, onClose, onComplete }: RerunScanSheetP
             <ListRow
               title="Complete scan"
               subtitle="Deep scan of inbox messages to recover missed history"
-              left={<IconTile icon="sparkles" />}
+              left={<IconTile icon="search" />}
               onPress={() => handleScan('complete')}
               chevron
             />

@@ -48,9 +48,9 @@ function useFontScale(): number {
 const variants = StyleSheet.create({
   hero: { fontSize: font.size.hero, lineHeight: 48, fontWeight: font.weight.semibold, letterSpacing: -1 },
   title: { fontSize: font.size.title, lineHeight: 28, fontWeight: font.weight.semibold, letterSpacing: -0.4 },
-  heading: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.semibold, letterSpacing: -0.1 },
-  body: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.regular, letterSpacing: -0.1 },
-  bodyStrong: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.semibold, letterSpacing: -0.1 },
+  heading: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.semibold },
+  body: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.regular },
+  bodyStrong: { fontSize: font.size.body, lineHeight: 22, fontWeight: font.weight.semibold },
   label: { fontSize: font.size.label, lineHeight: 18, fontWeight: font.weight.regular },
   labelStrong: { fontSize: font.size.label, lineHeight: 18, fontWeight: font.weight.semibold },
   caption: { fontSize: font.size.caption, lineHeight: 18, fontWeight: font.weight.regular },
@@ -79,7 +79,7 @@ export interface TextProps extends RNTextProps {
   numeric?: boolean;
 }
 
-const NUMERIC: TextStyle = { fontVariant: ['tabular-nums'], letterSpacing: -0.4 };
+const NUMERIC: TextStyle = { fontVariant: ['tabular-nums'] };
 
 /** Inter ships one family per weight; anything 500+ uses the semibold face. */
 export function fontFor(weight: TextStyle['fontWeight']): string {

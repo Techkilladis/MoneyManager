@@ -34,7 +34,7 @@ describe('UpdatePrompt - Native Update Flow (Seam 1)', () => {
     // Should find title and version tag in modal
     const textNodes = root.findAllByType(RNText);
     const allText = textNodes.map((n) => n.props.children).flat().join(' ');
-    expect(allText).toContain('New App Version Available');
+    expect(allText).toContain('New version available');
     expect(allText).toContain('2.0.0');
     expect(allText).toContain('Download');
     expect(allText).toContain('Later');
@@ -210,7 +210,7 @@ describe('UpdatePrompt - Two-Stage OTA Update Flow (Seam 2)', () => {
     // Verify Downloading state is rendered
     const textNodes = root.findAllByType(RNText);
     const allText = textNodes.map((n) => n.props.children).flat().join(' ');
-    expect(allText).toContain('Downloading update...');
+    expect(allText).toContain('Downloading update…');
     expect(allText).toContain('Please do not close the app');
 
     // Action buttons should not be present during download
@@ -231,7 +231,7 @@ describe('UpdatePrompt - Two-Stage OTA Update Flow (Seam 2)', () => {
     // Modal remains in downloading state
     const downloadingNodes = root.findAllByType(RNText);
     const downloadingText = downloadingNodes.map((n) => n.props.children).flat().join(' ');
-    expect(downloadingText).toContain('Downloading update...');
+    expect(downloadingText).toContain('Downloading update…');
 
     // Clean up unresolved promise
     if (resolveFetch) {
@@ -472,7 +472,7 @@ describe('UpdatePrompt - No-Op & Error Resilience (Seam 3)', () => {
     // Check immediately: still downloading
     const textNodesImmediate = root.findAllByType(RNText);
     const textImmediate = textNodesImmediate.map((n) => n.props.children).flat().join(' ');
-    expect(textImmediate).toContain('Downloading update...');
+    expect(textImmediate).toContain('Downloading update…');
 
     // Wait past the minDownloadDurationMs threshold
     await act(async () => {
@@ -519,7 +519,7 @@ describe('UpdatePrompt - No-Op & Error Resilience (Seam 3)', () => {
     // Modal is still showing downloading spinner during the window
     const textNodesImmediate = root.findAllByType(RNText);
     const textImmediate = textNodesImmediate.map((n) => n.props.children).flat().join(' ');
-    expect(textImmediate).toContain('Downloading update...');
+    expect(textImmediate).toContain('Downloading update…');
 
     // Wait past the minDownloadDurationMs threshold
     await act(async () => {

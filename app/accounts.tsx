@@ -19,7 +19,7 @@ import {
   ListRow,
   LoadingView,
   ScreenHeader,
-  Text,
+  SectionTitle,
 } from '@/components/ui';
 import { accountIcon, formatAccountType } from '@/domain/account';
 
@@ -78,27 +78,11 @@ export default function AccountsScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="Accounts" />
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text variant="caption" style={styles.intro}>
-          Accounts represent your bank accounts, credit cards, and cash funding sources.
-        </Text>
-
-        {Platform.OS === 'android' && (
-          <Button
-            title="Rerun scan"
-            variant="ghost"
-            icon="refresh"
-            onPress={() => setRerunScanVisible(true)}
-            style={{ marginBottom: space.sm }}
-          />
-        )}
-
+      <ScreenHeader title="Accounts" subtitle="Bank accounts, credit cards and cash" back />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {data.unconfigured.length > 0 && (
-          <View style={{ marginBottom: space.lg }}>
-            <Text variant="label" style={{ marginBottom: space.xs }}>
-              Discovered from past transactions
-            </Text>
+          <View style={styles.section}>
+            <SectionTitle title="Discovered from transactions" />
             <Card padded={false}>
               {data.unconfigured.map((disc, idx) => (
                 <React.Fragment key={`${disc.bankName}-${disc.mask}`}>
@@ -106,8 +90,8 @@ export default function AccountsScreen() {
                   <ListRow
                     title={disc.bankName ? `${disc.bankName} (••${disc.mask})` : `Account ••${disc.mask}`}
                     subtitle={`${disc.count} transaction${disc.count === 1 ? '' : 's'} waiting to link`}
-                    left={<IconTile icon="sparkles" color={colors.brand} />}
-                    right={<Chip label="Setup" selected color={colors.brand} />}
+                    left={<IconTile icon="zap" color={colors.brand} />}
+                    right={<Chip label="Set up" selected color={colors.brand} />}
                     onPress={() => {
                       setDraft({
                         id: null,
@@ -125,33 +109,49 @@ export default function AccountsScreen() {
           </View>
         )}
 
-        <Card padded={false}>
-          {accounts.map((acc, index) => {
-            const icon = accountIcon(acc.type);
-            const baseSubtitle = acc.type === 'CASH'
-              ? 'Physical Cash'
-              : `${formatAccountType(acc.type)}${acc.bankName ? ` • ${acc.bankName}` : ''}`;
-            const activity = formatActivity(data.overview[acc.id]);
-
-            return (
-              <React.Fragment key={acc.id}>
-                {index > 0 && <Divider />}
-                <ListRow
-                  title={acc.name}
-                  subtitle={`${baseSubtitle}\n${activity}`}
-                  left={<IconTile icon={icon} color={acc.color ?? colors.brand} />}
-                  right={acc.mask ? <Chip label={`••${acc.mask}`} /> : undefined}
-                  chevron
-                  onPress={() => open(acc)}
+        <View style={data.unconfigured.length > 0 ? styles.section : styles.firstSection}>
+          <SectionTitle
+            title="Your accounts"
+            right={
+              Platform.OS === 'android' ? (
+                <Button
+                  title="Rerun scan"
+                  variant="secondary"
+                  size="sm"
+                  icon="refresh"
+                  onPress={() => setRerunScanVisible(true)}
                 />
-              </React.Fragment>
-            );
-          })}
-        </Card>
+              ) : undefined
+            }
+          />
+          <Card padded={false}>
+            {accounts.map((acc, index) => {
+              const icon = accountIcon(acc.type);
+              const baseSubtitle = acc.type === 'CASH'
+                ? 'Cash'
+                : `${formatAccountType(acc.type)}${acc.bankName ? ` · ${acc.bankName}` : ''}`;
+              const activity = formatActivity(data.overview[acc.id]);
+
+              return (
+                <React.Fragment key={acc.id}>
+                  {index > 0 && <Divider />}
+                  <ListRow
+                    title={acc.name}
+                    subtitle={`${baseSubtitle}\n${activity}`}
+                    left={<IconTile icon={icon} color={acc.color ?? colors.brand} />}
+                    right={acc.mask ? <Chip label={`••${acc.mask}`} /> : undefined}
+                    chevron
+                    onPress={() => open(acc)}
+                  />
+                </React.Fragment>
+              );
+            })}
+          </Card>
+        </View>
       </ScrollView>
 
       <BottomBar>
-        <Button title="Add account" icon="plus" onPress={() => open()} />
+        <Button title="Add account" icon="plus" size="lg" fullWidth onPress={() => open()} />
       </BottomBar>
 
       <AccountFormSheet
@@ -178,11 +178,13 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.background,
   },
   content: {
-    padding: space.lg,
-    paddingBottom: 100,
+    paddingHorizontal: space.lg,
+    paddingBottom: space.xxxl,
   },
-  intro: {
-    color: colors.textSecondary,
-    marginBottom: space.md,
+  firstSection: {
+    marginTop: space.lg,
+  },
+  section: {
+    marginTop: space.xl,
   },
 }));

@@ -142,7 +142,7 @@ export function AppLockGate({ children }: { children: React.ReactNode }) {
               Money Manager is locked
             </Text>
             <Text variant="body" color={colors.textSecondary} align="center" style={{ marginTop: space.xs }}>
-              {failed ? "That didn't work. Try again." : 'Unlock with your fingerprint, face or screen lock.'}
+              {failed ? "That didn't work. Try again" : 'Unlock with your fingerprint, face or screen lock'}
             </Text>
           </View>
           <Button title="Unlock" icon="lock" size="lg" fullWidth onPress={unlock} />

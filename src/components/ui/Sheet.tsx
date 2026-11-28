@@ -1,8 +1,9 @@
-// Bottom sheet built on React Native's Modal: scrim fades, panel springs up.
+// Bottom sheet built on React Native's Modal: scrim fades, panel eases up.
 import React, { useEffect, useState } from 'react';
 import {
   Animated,
   Dimensions,
+  Easing,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -12,7 +13,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, space } from '@/design/tokens';
+import { motion, radius, space } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { IconButton } from './Button';
 import { Text } from './Text';
@@ -42,9 +43,19 @@ export function Sheet({ visible, onClose, title, subtitle, children, footer, scr
 
   useEffect(() => {
     if (visible) {
-      Animated.spring(progress, { toValue: 1, useNativeDriver: true, damping: 22, stiffness: 220, mass: 0.9 }).start();
+      Animated.timing(progress, {
+        toValue: 1,
+        duration: motion.duration.enter,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }).start();
     } else if (mounted) {
-      Animated.timing(progress, { toValue: 0, duration: 180, useNativeDriver: true }).start(({ finished }) => {
+      Animated.timing(progress, {
+        toValue: 0,
+        duration: motion.duration.fast,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }).start(({ finished }) => {
         if (finished) setMounted(false);
       });
     }

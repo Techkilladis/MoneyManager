@@ -50,7 +50,7 @@ describe('CategoryChips contextual Slot 1 pinning and selection dynamics', () =>
     expect(subsequentLabels[1]).toBe('Travel');
   });
 
-  it('pins high-confidence merchant recommendation to Slot 1 with sparkle icon when no selection is active', () => {
+  it('pins high-confidence merchant recommendation to Slot 1 with history icon when no selection is active', () => {
     const onChange = jest.fn();
     let testRenderer: renderer.ReactTestRenderer | undefined;
 
@@ -73,7 +73,7 @@ describe('CategoryChips contextual Slot 1 pinning and selection dynamics', () =>
     // Slot 1 should be Shopping
     expect(categoryChips[0].props.label).toBe('Shopping');
     expect(categoryChips[0].props.selected).toBe(false);
-    expect(categoryChips[0].props.trailingIcon).toBe('sparkles');
+    expect(categoryChips[0].props.trailingIcon).toBe('history');
 
     // Shopping must NOT be duplicated in subsequent slots
     const subsequentLabels = categoryChips.slice(1).map((c) => c.props.label);

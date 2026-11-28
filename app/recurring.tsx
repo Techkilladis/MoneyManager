@@ -284,7 +284,7 @@ export default function RecurringScreen() {
               })}
             </Card>
             <Text variant="caption" style={{ marginTop: space.sm }}>
-              Paying one moves it to the next due date automatically.
+              Paying one moves it to the next due date automatically
             </Text>
           </View>
         ) : null}
@@ -347,7 +347,7 @@ export default function RecurringScreen() {
             <View style={styles.remindRow}>
               <View style={{ flex: 1 }}>
                 <Text variant="bodyStrong">Remind me</Text>
-                <Text variant="caption">A notification the day before it's due.</Text>
+                <Text variant="caption">A notification the day before it's due</Text>
               </View>
               <Switch value={draft.remind} onValueChange={(remind) => setDraft({ ...draft, remind })} />
             </View>

@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { radius, space } from '@/design/tokens';
+import { fontFamily, radius, space } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { transactionService } from '@/services';
 import { dataEvents } from '@/services/events';
@@ -27,8 +27,10 @@ import {
   BottomBar,
   Button,
   Card,
+  Divider,
   Icon,
   ScreenHeader,
+  StatusChip,
   Text,
   useToast,
 } from '@/components/ui';
@@ -116,7 +118,7 @@ export default function VoiceCaptureScreen() {
   }, []);
 
   const preview = parsed;
-  const hasData = preview?.amountPaise ?? 0 > 0;
+  const hasData = (preview?.amountPaise ?? 0) > 0;
 
   return (
     <View style={styles.screen}>
@@ -125,7 +127,7 @@ export default function VoiceCaptureScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {/* Input area */}
-          <View style={[styles.inputCard, { borderRadius: radius.xl }]}>
+          <Card padded={false}>
             <View style={styles.inputHeader}>
               <Icon name="mic" size={18} color={colors.textTertiary} />
               <Text variant="label" color={colors.textTertiary} style={{ marginLeft: space.xs }}>
@@ -141,7 +143,7 @@ export default function VoiceCaptureScreen() {
                 placeholderTextColor={colors.textDisabled}
                 multiline
                 numberOfLines={3}
-                style={[styles.textInput, isRecording && styles.textInputPulse]}
+                style={styles.textInput}
                 selectionColor={colors.brand}
                 cursorColor={colors.brand}
                 accessibilityLabel="Transaction description"
@@ -152,13 +154,13 @@ export default function VoiceCaptureScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Use voice input — tap the microphone on your keyboard"
               >
-                <Icon name={isRecording ? 'micOff' : 'mic'} size={20} color={isRecording ? colors.brand : colors.textTertiary} />
+                <Icon name="mic" size={20} color={isRecording ? colors.brand : colors.textTertiary} />
               </Pressable>
             </View>
             <Text variant="caption" color={colors.textTertiary} style={styles.hint}>
-              Tip: Tap the microphone icon on your keyboard to speak
+              Tap the microphone icon on your keyboard to speak
             </Text>
-          </View>
+          </Card>
 
           {/* Live preview */}
           {preview && (
@@ -168,12 +170,7 @@ export default function VoiceCaptureScreen() {
                   Detected
                 </Text>
                 {preview.confidence === 'HIGH' ? (
-                  <View style={styles.confidenceBadge}>
-                    <Icon name="sparkles" size={12} color={colors.textOnBrand} />
-                    <Text variant="caption" color={colors.textOnBrand} style={{ marginLeft: 2 }}>
-                      High confidence
-                    </Text>
-                  </View>
+                  <StatusChip tone="good" icon="check" label="High confidence" />
                 ) : null}
               </View>
 
@@ -188,12 +185,12 @@ export default function VoiceCaptureScreen() {
                 <View style={styles.previewDetails}>
                   {preview.amountPaise ? (
                     <Text variant="hero" numeric>
-                      {preview.kind === 'INCOME' ? '+' : '-'}
+                      {preview.kind === 'INCOME' ? '+' : '−'}
                       {formatINR(preview.amountPaise, { decimals: 'never' })}
                     </Text>
                   ) : (
                     <Text variant="title" color={colors.textDisabled}>
-                      ?
+                      —
                     </Text>
                   )}
                   <View style={styles.previewMeta}>
@@ -221,7 +218,7 @@ export default function VoiceCaptureScreen() {
 
               {!hasData ? (
                 <Text variant="label" color={colors.warning} style={styles.noData}>
-                  Could not detect an amount. Try mentioning the amount, e.g. "₹200"
+                  Add an amount, for example ₹200
                 </Text>
               ) : null}
             </Card>
@@ -230,12 +227,19 @@ export default function VoiceCaptureScreen() {
           {/* Examples */}
           {!input && (
             <Card padded={false} style={styles.examplesCard}>
-              <SectionTitle title="Try saying" />
+              <Text variant="labelStrong" color={colors.textSecondary} style={styles.examplesTitle}>
+                Try saying
+              </Text>
               <ExampleChip label="paid ₹200 for swiggy" onPress={() => setInput('paid ₹200 for swiggy')} />
+              <Divider />
               <ExampleChip label="lunch 300" onPress={() => setInput('lunch 300')} />
+              <Divider />
               <ExampleChip label="received ₹5000 from Rahul" onPress={() => setInput('received ₹5000 from Rahul')} />
+              <Divider />
               <ExampleChip label="uber 150" onPress={() => setInput('uber 150')} />
+              <Divider />
               <ExampleChip label="salary 45000" onPress={() => setInput('salary 45000')} />
+              <Divider />
               <ExampleChip label="electricity bill 800" onPress={() => setInput('electricity bill 800')} />
             </Card>
           )}
@@ -243,28 +247,27 @@ export default function VoiceCaptureScreen() {
 
         <BottomBar>
           {preview ? (
-            <>
+            <View style={styles.footerRow}>
               <Button
-                title="Read Aloud"
+                title="Read aloud"
                 variant="secondary"
                 size="lg"
                 icon={speaking ? 'pause' : 'volume'}
                 onPress={handleSpeak}
-                style={styles.secondaryBtn}
               />
               <Button
-                title="Save Transaction"
+                title="Save"
                 icon="check"
                 size="lg"
                 loading={saving}
                 disabled={!hasData || saving}
                 onPress={handleSave}
-                style={styles.saveBtn}
+                style={{ flex: 1 }}
               />
-            </>
+            </View>
           ) : (
             <Button
-              title="Start typing or speaking..."
+              title="Type or speak to add"
               variant="secondary"
               size="lg"
               fullWidth
@@ -279,22 +282,15 @@ export default function VoiceCaptureScreen() {
 
 // ------------------------------------------------------------------ sub-components
 
-
-
 function ExampleChip({ label, onPress }: { label: string; onPress: () => void }) {
   const { colors } = useTheme();
   const styles = useStyles();
   return (
-    <Pressable onPress={onPress} style={styles.exampleChip} accessibilityRole="button">
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.exampleChip, pressed && { backgroundColor: colors.surfaceMuted }]} accessibilityRole="button">
       <Text variant="body" color={colors.textSecondary}>{label}</Text>
-      <Icon name="chevronRight" size={14} color={colors.textTertiary} />
+      <Icon name="chevronRight" size={16} color={colors.textTertiary} />
     </Pressable>
   );
-}
-
-function SectionTitle({ title }: { title: string }) {
-  const { colors } = useTheme();
-  return <Text variant="labelStrong" color={colors.textSecondary} style={{ paddingHorizontal: space.md, paddingTop: space.md }}>{title}</Text>;
 }
 
 // ---------------------------------------------------------------------- styles
@@ -310,12 +306,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: space.lg,
     gap: space.lg,
   },
-  inputCard: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    overflow: 'hidden',
-  },
   inputHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -326,25 +316,22 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'flex-start',
     paddingHorizontal: space.md,
-    paddingBottom: space.md,
+    paddingBottom: space.sm,
   },
   textInput: {
     flex: 1,
     fontSize: 18,
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fontFamily.regular,
     color: colors.text,
     minHeight: 48,
     paddingTop: space.sm,
     paddingBottom: space.xs,
     lineHeight: 26,
   },
-  textInputPulse: {
-    backgroundColor: colors.brandSoft,
-  },
   micButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
@@ -355,7 +342,7 @@ const useStyles = makeStyles((colors) => ({
   },
   hint: {
     paddingHorizontal: space.md,
-    paddingBottom: space.sm,
+    paddingBottom: space.md,
   },
   previewCard: {
     padding: space.lg,
@@ -365,14 +352,6 @@ const useStyles = makeStyles((colors) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: space.md,
-  },
-  confidenceBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.brand,
-    paddingHorizontal: space.sm,
-    paddingVertical: 4,
-    borderRadius: 12,
   },
   previewRow: {
     flexDirection: 'row',
@@ -399,28 +378,30 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: space.sm,
-    paddingLeft: space.xs,
   },
   noData: {
     textAlign: 'center',
     marginTop: space.md,
   },
   examplesCard: {
-    marginTop: space.sm,
     borderRadius: radius.xl,
+  },
+  examplesTitle: {
+    paddingHorizontal: space.md,
+    paddingTop: space.md,
+    paddingBottom: space.xs,
   },
   exampleChip: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 48,
     paddingVertical: space.sm,
     paddingHorizontal: space.md,
   },
-  secondaryBtn: {
-    width: 120,
-  },
-  saveBtn: {
-    flex: 1,
+  footerRow: {
+    flexDirection: 'row',
+    gap: space.sm,
   },
 }));
 
