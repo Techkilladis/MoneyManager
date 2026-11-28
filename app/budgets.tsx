@@ -218,7 +218,7 @@ export default function BudgetsScreen() {
               })}
             </Card>
             <Text variant="caption" style={{ marginTop: space.sm }}>
-              You'll get a nudge at 80% and when a budget runs out.
+              You'll get a nudge at 80% and when a budget runs out
             </Text>
           </View>
         ) : null}
@@ -318,7 +318,7 @@ export default function BudgetsScreen() {
               autoFocus
             />
             <Text variant="caption" style={{ marginTop: space.sm }}>
-              You'll get an alert at 80% and when it's used up.
+              You'll get an alert at 80% and when it's used up
             </Text>
           </>
         ) : null}

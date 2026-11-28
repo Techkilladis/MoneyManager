@@ -269,7 +269,7 @@ export default function TransactionDetailScreen() {
                     hitSlop={8}
                     style={[styles.check, s.settledAt ? { backgroundColor: colors.positive, borderColor: colors.positive } : null]}
                   >
-                    {s.settledAt ? <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={3} /> : null}
+                    {s.settledAt ? <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={2.2} /> : null}
                   </Pressable>
                   <View style={{ flex: 1 }}>
                     <Text variant="bodyStrong" color={s.settledAt ? colors.textTertiary : colors.text}>

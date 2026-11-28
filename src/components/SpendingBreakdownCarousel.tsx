@@ -197,7 +197,7 @@ export function SpendingBreakdownCarousel({
             cardWidth={cardWidth}
             icon="landmark"
             iconColor={colors.brand}
-            title="All Accounts"
+            title="All accounts"
             subtitle={
               accountBreakdowns.length === 0
                 ? 'Overall spending'
@@ -267,7 +267,7 @@ const useStyles = makeStyles((colors) => ({
     gap: space.xs,
   },
   pct: {
-    width: 36,
+    width: 40,
     textAlign: 'right',
   },
   carouselDots: {

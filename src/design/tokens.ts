@@ -25,6 +25,8 @@ export const lightColors = {
   textOnBrand: '#FFFFFF',
   /** Text and icons on an ink fill (the add button, selected chips, toast). */
   textOnInk: '#FFFFFF',
+  /** Accent action text on an ink toast pill. */
+  toastAction: '#7EDDBB',
 
   // Brand (moss)
   brand: '#0E7A5F',
@@ -69,6 +71,7 @@ export const darkColors: Palette = {
   textDisabled: '#4A4943',
   textOnBrand: '#0A1F18',
   textOnInk: '#12120F',
+  toastAction: '#34B089',
 
   brand: '#3CC79A',
   brandPressed: '#34B089',
@@ -134,6 +137,14 @@ export const radius = {
   xl: 20,
   xxl: 28,
   pill: 999,
+} as const;
+
+export const motion = {
+  duration: {
+    fast: 160,
+    normal: 220,
+    enter: 280,
+  },
 } as const;
 
 // The design is flat; the only lifted element is the toast.

@@ -144,7 +144,7 @@ describe('SpendingBreakdownCarousel', () => {
     expect(getDotNodes(root)).toHaveLength(0);
 
     const text = root.findAllByType(RNText).map((n) => n.props.children).flat().join(' ');
-    expect(text).toContain('All Accounts');
+    expect(text).toContain('All accounts');
     expect(text).toContain('Overall spending');
   });
 

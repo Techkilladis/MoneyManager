@@ -53,17 +53,17 @@ export function CaptureStatusCard({ status, compact = false, onChanged }: Props)
   let icon: IconName = 'zap';
   let tone = colors.positive;
   let title = 'Auto-capture is on';
-  let message = lastSeenAt ? `Last UPI payment seen ${timeAgo(lastSeenAt)}.` : 'Waiting for your first UPI bank SMS.';
+  let message = lastSeenAt ? `Last UPI payment seen ${timeAgo(lastSeenAt)}` : 'Waiting for your first UPI bank SMS';
   let actions: React.ReactNode = null;
 
   if (state === 'unsupported') {
     tone = colors.textTertiary;
     title = 'Auto-capture';
-    message = 'Automatic UPI capture is available on Android.';
+    message = 'Automatic UPI capture is available on Android';
   } else if (state === 'off') {
     tone = colors.warning;
     title = 'Auto-capture is off';
-    message = 'Allow SMS access so Money Manager can spot UPI payments in your bank messages.';
+    message = 'Allow SMS access so Money Manager can spot UPI payments in your bank messages';
     actions = (
       <View style={styles.actionRow}>
         <Button title="Allow SMS access" icon="zap" loading={requesting} style={{ flex: 1 }} onPress={turnOn} />
@@ -141,15 +141,15 @@ function StepRow({ step, index, onPress }: { step: CaptureStep; index: number; o
     >
       <View style={[styles.stepBadge, { backgroundColor: step.done ? colors.positive : colors.surface }]}>
         {step.done ? (
-          <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={3} />
+          <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={2.2} />
         ) : (
-          <Text variant="caption" color={colors.brand} style={{ fontWeight: '700' }}>
+          <Text variant="labelStrong" color={colors.brand}>
             {index}
           </Text>
         )}
       </View>
       <View style={{ flex: 1 }}>
-        <Text variant="label" color={colors.text} style={{ fontWeight: '600' }}>
+        <Text variant="labelStrong" color={colors.text}>
           {step.title}
         </Text>
         <Text variant="caption">{step.detail}</Text>

@@ -268,7 +268,7 @@ export default function HistoryScreen() {
           <Icon name="sliders" size={20} color={colors.text} />
           {filterCount > 0 ? (
             <View style={styles.filterBadge}>
-              <Text variant="caption" color={colors.textOnBrand} style={{ fontWeight: '600', fontSize: 11, lineHeight: 14 }}>
+              <Text variant="labelStrong" color={colors.textOnBrand} style={styles.filterBadgeText}>
                 {filterCount}
               </Text>
             </View>
@@ -319,12 +319,12 @@ export default function HistoryScreen() {
         ListFooterComponent={loadingMore ? <ActivityIndicator color={colors.brand} style={{ marginVertical: space.lg }} /> : null}
         ListEmptyComponent={
           hasQuery ? (
-            <EmptyState icon="search" title="No matches" message="Try a different search, period or filter." />
+            <EmptyState icon="search" title="No matches" message="Try a different search, period or filter" />
           ) : (
             <EmptyState
               icon="receipt"
               title="Nothing here yet"
-              message="Expenses you add or confirm will show up here, grouped by day."
+              message="Expenses you add or confirm will show up here, grouped by day"
               actionLabel="Add expense"
               onAction={() => router.push('/transactions/new')}
             />
@@ -422,6 +422,10 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.brand,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  filterBadgeText: {
+    fontSize: 12,
+    lineHeight: 14,
   },
   kinds: {
     marginHorizontal: space.lg,

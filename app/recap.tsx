@@ -97,13 +97,13 @@ export default function RecapScreen() {
       {!data ? (
         <LoadingView />
       ) : !recap || recap.count === 0 ? (
-        <EmptyState icon="calendar" title="Nothing recorded" message="There's no spending in this month to recap." actionLabel="Close" onAction={close} />
+        <EmptyState icon="calendar" title="Nothing recorded" message="There's no spending in this month to recap" actionLabel="Close" onAction={close} />
       ) : (
         <>
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             {good ? (
               <View style={{ marginBottom: space.md }}>
-                <StatusChip tone="warn" icon="sparkles" label="Nice month" />
+                <StatusChip tone="good" icon="check" label="Nice month" />
               </View>
             ) : null}
             <KeyFigure label={`You spent in ${recap.monthName}`} value={whole} fraction={fraction}>

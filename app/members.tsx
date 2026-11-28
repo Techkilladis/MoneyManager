@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { radius, space, swatches } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { Member } from '@/database/schema';
@@ -11,12 +11,12 @@ import { useScreenData } from '@/hooks/useScreenData';
 import { formatINR, pluralize } from '@/utils/format';
 import { haptic } from '@/utils/haptics';
 import { requestMoney } from '@/utils/requestMoney';
+import { ColorSwatchPicker } from '@/components/ColorSwatchPicker';
 import {
   BottomBar,
   Button,
   Card,
   Divider,
-  Icon,
   IconTile,
   KeyFigure,
   ListRow,
@@ -216,7 +216,7 @@ export default function MembersScreen() {
             })}
           </Card>
           <Text variant="caption" style={{ marginTop: space.sm }}>
-            Split any expense from its detail screen.
+            Split any expense from its detail screen
           </Text>
         </View>
 
@@ -300,25 +300,10 @@ export default function MembersScreen() {
             <Text variant="label" style={styles.label}>
               Colour
             </Text>
-            <View style={styles.wrap}>
-              {swatches.map((s) => {
-                const selected = draft.color === s;
-                return (
-                  <Pressable
-                    key={s}
-                    onPress={() => setDraft({ ...draft, color: s })}
-                    style={[styles.swatchRing, selected && { borderColor: s }]}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                    accessibilityLabel={`Colour ${s}`}
-                  >
-                    <View style={[styles.swatch, { backgroundColor: s }]}>
-                      {selected ? <Icon name="check" size={16} color="#FFFFFF" strokeWidth={3} /> : null}
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <ColorSwatchPicker
+              value={draft.color}
+              onChange={(color) => setDraft({ ...draft, color })}
+            />
           </>
         ) : null}
       </Sheet>
@@ -371,24 +356,5 @@ const useStyles = makeStyles((colors) => ({
   label: {
     marginTop: space.xl,
     marginBottom: space.sm,
-  },
-  wrap: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space.xs,
-  },
-  swatchRing: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
-    borderColor: 'transparent',
-    padding: 3,
-  },
-  swatch: {
-    flex: 1,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 }));

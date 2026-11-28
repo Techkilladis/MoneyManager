@@ -1,9 +1,9 @@
 // Lightweight toast for confirmations ("Payment saved"), optionally with one
 // action ("Undo"). One at a time; a new toast replaces the current one.
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, shadow, space } from '@/design/tokens';
+import { motion, radius, shadow, space } from '@/design/tokens';
 import { makeStyles, useTheme } from '@/design/theme';
 import { Icon, IconName } from './Icon';
 import { Text } from './Text';
@@ -39,7 +39,7 @@ const toneIcon: Record<ToastTone, IconName> = {
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -55,10 +55,20 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     if (!toast) return;
     progress.setValue(0);
     const animation = Animated.sequence([
-      Animated.spring(progress, { toValue: 1, useNativeDriver: true, damping: 16, stiffness: 200 }),
+      Animated.timing(progress, {
+        toValue: 1,
+        duration: motion.duration.normal,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
       // Leave time to reach an action like Undo.
       Animated.delay(toast.action ? 4500 : 2200),
-      Animated.timing(progress, { toValue: 0, duration: 200, useNativeDriver: true }),
+      Animated.timing(progress, {
+        toValue: 0,
+        duration: motion.duration.fast,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
     ]);
     const id = toast.id;
     animation.start(({ finished }) => {
@@ -98,7 +108,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             ]}
           >
             <View style={[styles.badge, { backgroundColor: toneColor }]}>
-              <Icon name={toneIcon[toast.tone]} size={14} color={colors.textOnBrand} strokeWidth={3} />
+              <Icon name={toneIcon[toast.tone]} size={14} color={colors.textOnBrand} strokeWidth={2.2} />
             </View>
             <Text variant="labelStrong" color={colors.textOnInk} style={{ flexShrink: 1 }}>
               {toast.message}
@@ -110,7 +120,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 accessibilityRole="button"
                 style={({ pressed }) => [styles.action, pressed && { opacity: 0.6 }]}
               >
-                <Text variant="labelStrong" color={scheme === 'dark' ? colors.brandPressed : '#7EDDBB'}>
+                <Text variant="labelStrong" color={colors.toastAction}>
                   {toast.action.label}
                 </Text>
               </Pressable>

@@ -134,7 +134,7 @@ export default function OnboardingScreen() {
               <SetupRow
                 icon="inbox"
                 title="Allow SMS access"
-                description="Reads bank SMS that mention UPI, on this phone only."
+                description="Reads bank SMS that mention UPI, on this phone only"
                 done={access}
                 action="Allow"
                 onPress={allowSms}
@@ -154,7 +154,7 @@ export default function OnboardingScreen() {
               <SetupRow
                 icon="bell"
                 title="Turn on alerts"
-                description="Budget alerts, bill reminders and your monthly recap."
+                description="Budget alerts, bill reminders and your monthly recap"
                 done={alerts}
                 action="Turn on"
                 onPress={askAlerts}
@@ -170,7 +170,7 @@ export default function OnboardingScreen() {
                   returnKeyType="done"
                 />
                 <Text variant="caption" style={{ marginTop: space.xs }}>
-                  You can add budgets for each category later.
+                  You can add budgets for each category later
                 </Text>
               </View>
             </>
@@ -192,9 +192,9 @@ function Welcome() {
   const { colors } = useTheme();
   const styles = useStyles();
   const points: { icon: IconName; title: string; text: string }[] = [
-    { icon: 'zap', title: 'Captures UPI payments', text: 'No typing for most of your spending.' },
-    { icon: 'target', title: 'Budgets that warn you', text: 'Know before you overspend, not after.' },
-    { icon: 'shieldCheck', title: 'Private by design', text: 'Your data stays on this phone.' },
+    { icon: 'zap', title: 'Captures UPI payments', text: 'No typing for most of your spending' },
+    { icon: 'target', title: 'Budgets that warn you', text: 'Know before you overspend, not after' },
+    { icon: 'shieldCheck', title: 'Private by design', text: 'Your data stays on this phone' },
   ];
   return (
     <>
@@ -227,7 +227,7 @@ function Welcome() {
               </Text>
             </View>
             <View style={[styles.vPill, { backgroundColor: colors.brand }]}>
-              <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={2.5} />
+              <Icon name="check" size={14} color={colors.textOnBrand} strokeWidth={2.2} />
               <Text variant="labelStrong" color={colors.textOnBrand}>
                 Confirm
               </Text>
@@ -239,7 +239,7 @@ function Welcome() {
         Every rupee, accounted for
       </Text>
       <Text variant="body" color={colors.textSecondary} style={styles.lead}>
-        See where your money goes without the busywork.
+        See where your money goes without the busywork
       </Text>
       <View style={{ gap: space.lg, marginTop: space.xxl }}>
         {points.map((p, i) => (
@@ -288,7 +288,7 @@ function SetupRow({
   return (
     <View style={[styles.setupRow, done && styles.setupRowDone]}>
       <View style={[styles.setupIcon, { backgroundColor: done ? colors.brand : colors.surfaceMuted }]}>
-        <Icon name={done ? 'check' : icon} size={20} color={done ? colors.textOnBrand : colors.text} strokeWidth={done ? 3 : 2} />
+        <Icon name={done ? 'check' : icon} size={20} color={done ? colors.textOnBrand : colors.text} strokeWidth={done ? 2.2 : 2} />
       </View>
       <View style={{ flex: 1 }}>
         <Text variant="bodyStrong">{title}</Text>

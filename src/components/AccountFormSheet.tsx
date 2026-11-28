@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
-import { radius, space, swatches } from '@/design/tokens';
+import { Alert, View } from 'react-native';
+import { space } from '@/design/tokens';
 import { makeStyles } from '@/design/theme';
 import { Account, AccountType } from '@/database/schema';
 import { accountIcon } from '@/domain/account';
 import { accountBackfillService, accountService, transactionService } from '@/services';
 import { haptic } from '@/utils/haptics';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
 import { Button, SegmentedControl, Sheet, Text, TextField, useToast } from '@/components/ui';
 
 export interface AccountDraft {
@@ -20,7 +21,7 @@ export interface AccountDraft {
 const ACCOUNT_TYPES: { value: AccountType; label: string }[] = [
   { value: 'SAVINGS', label: 'Savings' },
   { value: 'CURRENT', label: 'Current' },
-  { value: 'CREDIT_CARD', label: 'Credit Card' },
+  { value: 'CREDIT_CARD', label: 'Credit card' },
   { value: 'CASH', label: 'Cash' },
 ];
 
@@ -106,8 +107,8 @@ function AccountFormContent({
     }
 
     Alert.alert(
-      'Delete Account',
-      `Are you sure you want to delete ${acc.name}? Existing transactions linked to this account will remain.`,
+      'Delete account',
+      `Are you sure you want to delete ${acc.name}? Existing transactions linked to this account will remain`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -127,9 +128,9 @@ function AccountFormContent({
 
   return (
     <View style={styles.form}>
-      <View style={{ marginBottom: space.sm }}>
-        <Text variant="caption" style={{ marginBottom: space.xs }}>
-          Account Type
+      <View>
+        <Text variant="label" style={styles.fieldLabel}>
+          Account type
         </Text>
         <SegmentedControl
           options={ACCOUNT_TYPES}
@@ -141,7 +142,7 @@ function AccountFormContent({
       </View>
 
       <TextField
-        label="Account Name"
+        label="Account name"
         placeholder={draft.type === 'CASH' ? 'Cash' : 'e.g. Salary Account or ICICI Bank ••172'}
         value={draft.name}
         onChangeText={(text) => {
@@ -154,7 +155,7 @@ function AccountFormContent({
       {draft.type !== 'CASH' && (
         <>
           <TextField
-            label="Bank Name (optional)"
+            label="Bank name (optional)"
             placeholder="e.g. ICICI Bank, Indian Bank, HDFC"
             value={draft.bankName}
             onChangeText={(text) => {
@@ -163,7 +164,7 @@ function AccountFormContent({
           />
 
           <TextField
-            label="Last digits / Mask (optional)"
+            label="Last digits (optional)"
             placeholder="e.g. 172 or 1224"
             value={draft.mask}
             keyboardType="numeric"
@@ -175,39 +176,33 @@ function AccountFormContent({
       )}
 
       <View style={styles.colorSection}>
-        <Text variant="caption" style={{ marginBottom: space.xs }}>
-          Color
+        <Text variant="label" style={styles.fieldLabel}>
+          Colour
         </Text>
-        <View style={styles.swatchRow}>
-          {swatches.map((swatch) => {
-            const selected = draft.color === swatch;
-            return (
-              <Pressable
-                key={swatch}
-                onPress={() => setDraft((d) => ({ ...d, color: swatch }))}
-                style={[styles.swatch, { backgroundColor: swatch }, selected && styles.swatchSelected]}
-              />
-            );
-          })}
-        </View>
+        <ColorSwatchPicker
+          value={draft.color}
+          onChange={(color) => setDraft((d) => ({ ...d, color }))}
+        />
       </View>
 
       <Button
         title={draft.id ? 'Save changes' : 'Add account'}
+        size="lg"
+        fullWidth
         loading={saving}
         onPress={save}
-        style={{ marginTop: space.sm }}
+        style={{ marginTop: space.xs }}
       />
 
       {draft.id && draft.type !== 'CASH' && (
         <Button
           title="Delete account"
-          variant="ghost"
+          variant="dangerSoft"
+          fullWidth
           onPress={() => {
             const acc = accounts.find((a) => a.id === draft.id);
             if (acc) remove(acc);
           }}
-          style={{ marginTop: space.xs }}
         />
       )}
     </View>
@@ -231,30 +226,15 @@ export function AccountFormSheet({ draft, accounts, onClose, onChanged }: Accoun
   );
 }
 
-const useStyles = makeStyles((colors) => ({
+const useStyles = makeStyles(() => ({
   form: {
     gap: space.md,
     paddingBottom: space.lg,
   },
+  fieldLabel: {
+    marginBottom: space.xs,
+  },
   colorSection: {
     marginTop: space.xs,
-  },
-  swatchRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space.sm,
-  },
-  swatch: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.pill,
-  },
-  swatchSelected: {
-    borderWidth: 3,
-    borderColor: colors.surface,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
   },
 }));

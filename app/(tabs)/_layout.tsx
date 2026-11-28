@@ -58,7 +58,7 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
         accessibilityLabel={meta.label}
         style={styles.tab}
       >
-        <Icon name={meta.icon} size={22} color={color} strokeWidth={focused ? 2.2 : 1.9} />
+        <Icon name={meta.icon} size={22} color={color} strokeWidth={2} />
         <Text variant="caption" color={color} style={[focused && styles.tabLabelActive]}>
           {meta.label}
         </Text>
@@ -80,7 +80,7 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
           accessibilityLabel="Add expense — plus icon in the centre of the tab bar"
           style={({ pressed }) => [styles.fab, pressed && { transform: [{ scale: 0.94 }], opacity: 0.85 }]}
         >
-          <Icon name="plus" size={24} color={colors.textOnInk} strokeWidth={2.4} />
+          <Icon name="plus" size={24} color={colors.textOnInk} strokeWidth={2.2} />
         </Pressable>
       </View>
       {renderTab(2)}

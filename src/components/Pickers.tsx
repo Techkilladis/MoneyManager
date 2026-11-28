@@ -38,11 +38,11 @@ export function CategoryGrid({
               <CategoryAvatar icon={c.icon} color={c.color} size={48} />
               {selected ? (
                 <View style={styles.check}>
-                  <Icon name="check" size={11} color={colors.textOnBrand} strokeWidth={3.5} />
+                  <Icon name="check" size={11} color={colors.textOnBrand} strokeWidth={2.2} />
                 </View>
               ) : suggestedId === c.id ? (
                 <View style={[styles.check, styles.suggest]}>
-                  <Icon name="sparkles" size={10} color={colors.brand} strokeWidth={2.5} />
+                  <Icon name="history" size={10} color={colors.brand} strokeWidth={2} />
                 </View>
               ) : null}
             </View>
@@ -119,7 +119,7 @@ export function CategoryChips({
       {ordered.map((c) => {
         const selected = c.id === value;
         const isSuggested = !value && c.id === suggestedId;
-        const trailingIcon = selected ? 'check' : isSuggested ? 'sparkles' : undefined;
+        const trailingIcon = selected ? 'check' : isSuggested ? 'history' : undefined;
         return (
           <Chip
             key={c.id}
